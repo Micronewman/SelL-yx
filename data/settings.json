@@ -1,0 +1,16 @@
+{
+  "host": "127.0.0.1",
+  "port": 18080,
+  "driver": "hardware",
+  "hand_side": "right",
+  "default_speed": 40,
+  "canfd_device": 0,
+  "poll_hardware": false,
+  "qwen": {
+    "api_key": "sk-f3ad57a72ef14d50b6ee5b4246f9e005",
+    "model": "qwen3.5-omni-plus-realtime",
+    "realtime_url": "wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+    "sample_rate": 16000,
+    "auto_stop_sec": 2.2
+  }
+}

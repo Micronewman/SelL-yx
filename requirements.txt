@@ -1,0 +1,3 @@
+# The server starts with the Python standard library.
+# Install this optional package when using Qwen-Omni-Realtime voice streaming.
+websocket-client>=1.6.0

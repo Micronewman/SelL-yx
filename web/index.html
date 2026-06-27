@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linkerhand Life</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">Linkerhand Life</div>
+        <nav class="page-tabs" aria-label="pages">
+          <button class="tab-button is-active" data-page="life">Life</button>
+          <button class="tab-button" data-page="studio">Action Studio</button>
+        </nav>
+        <div class="status-strip">
+          <span id="deviceMode">connecting</span>
+          <span id="voiceState">idle</span>
+        </div>
+      </header>
+
+      <main id="lifePage" class="page page-life is-active">
+        <canvas id="lifeCanvas" class="life-canvas" aria-label="O20 URDF visualizer"></canvas>
+        <div class="life-bottom">
+          <button id="micButton" class="mic-button" type="button" aria-label="voice">
+            <span class="mic-capsule"></span>
+            <span class="mic-stem"></span>
+          </button>
+          <div class="space-hint"><span class="keycap">Space</span><span>press 空格</span></div>
+        </div>
+      </main>
+
+      <main id="studioPage" class="page page-studio">
+        <section class="studio-left">
+          <canvas id="studioCanvas" class="studio-canvas" aria-label="small O20 visualizer"></canvas>
+          <div class="model-panel">
+            <label for="apiKeyInput">Qwen API Key</label>
+            <div class="secret-row">
+              <input id="apiKeyInput" type="password" autocomplete="off" placeholder="sk-..." />
+              <button id="saveKeyButton" class="icon-text-button" type="button">Save</button>
+            </div>
+          </div>
+          <div class="ai-panel">
+            <label for="aiPrompt">AI Draft</label>
+            <textarea id="aiPrompt" rows="4" placeholder="让手偶跳一段可爱的节奏舞"></textarea>
+            <button id="draftButton" class="icon-text-button" type="button">Generate</button>
+          </div>
+        </section>
+
+        <section class="studio-actions">
+          <div class="section-head">
+            <h1>Action Studio</h1>
+            <button id="stopButton" class="square-button" type="button" aria-label="stop" title="Stop">■</button>
+          </div>
+          <div id="actionGrid" class="action-grid"></div>
+        </section>
+
+        <section class="studio-editor">
+          <div class="editor-head">
+            <input id="actionNameInput" class="name-input" value="custom_action" />
+            <button id="saveActionButton" class="icon-text-button" type="button">Save Action</button>
+          </div>
+          <div id="frameList" class="frame-list"></div>
+          <div class="frame-tools">
+            <button id="addFrameButton" class="icon-text-button" type="button">Add Frame</button>
+            <button id="deleteFrameButton" class="icon-text-button" type="button">Delete Frame</button>
+            <button id="previewFrameButton" class="icon-text-button" type="button">Preview</button>
+          </div>
+          <div id="jointEditor" class="joint-editor"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/urdf_viewer.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

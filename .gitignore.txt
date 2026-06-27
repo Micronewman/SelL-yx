@@ -1,0 +1,9 @@
+dist/
+runtime/
+*.dll
+*.pyd
+*.pak
+*.zip
+*.exe
+venv/
+build/
